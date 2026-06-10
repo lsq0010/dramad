@@ -1,0 +1,320 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        50,
+        300
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Load Checkpoint (国风模型)"
+      },
+      "widgets_values": [
+        "majicMIX_realistic.safetensors"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPTextEncode",
+      "pos": [
+        50,
+        500
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "CLIP Text Encode (Negative)"
+      },
+      "widgets_values": [
+        "worst quality, low quality, normal quality, ugly, deformed, blurry, jpeg artifacts, text, watermark, signature, bad anatomy, bad hands, extra fingers, missing fingers, fused fingers, disfigured, mutation, extra limbs, cloned face, malformed, sketch, cartoon, 3D, painting, oversaturated, modern clothing, modern background, neon, lens flare"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PromptSchedule",
+      "pos": [
+        50,
+        700
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PromptSchedule (分镜关键帧)"
+      },
+      "widgets_values": [
+        "{\n\"0\": \"masterpiece, best quality, photorealistic, ancient Chinese art style, Tang Dynasty aesthetic, cinematic lighting, soft cold natural light, rainy night, old wooden eaves, street corner background, medium shot, fixed camera, soft focus glow effect, a young Chinese girl with red-rimmed tearful eyes, very sad expression, standing under old wooden eaves, looking down, rain dripping from roof edge, gentle rain falling, bokeh rain drops, emotional sorrow, young girl wearing simple traditional plain clothes, light makeup, natural beauty, holding back tears, quiet atmosphere, gentle mood, ancient China, historical drama style, wet ground reflecting light, rain streaks visible\",\n\"90\": \"masterpiece, best quality, photorealistic, ancient Chinese art style, Tang Dynasty aesthetic, cinematic lighting, soft cold natural light, rainy night, old wooden eaves, street corner background, close-up shot, fixed camera, no effects, a young Chinese girl's hands holding a pair of worn-out canvas shoes with both hands, shoe soles visibly worn through, old fabric texture on shoes, rain drops falling on hands and shoes, detailed fingers, traditional plain sleeve cuffs visible, intimate detail, these shoes were bought with saved money, precious object, quiet atmosphere, gentle mood, ancient China, historical drama style, wet ground reflecting light, rain streaks visible\",\n\"150\": \"masterpiece, best quality, photorealistic, ancient Chinese art style, Tang Dynasty aesthetic, cinematic lighting, soft cold natural light, rainy night, old wooden eaves, street corner background, medium shot, fixed camera, an elderly Chinese man called Chen Bo in simple traditional plain clothes, kind gentle face, reaching out both hands to receive a pair of worn canvas shoes, fabric rustling visible, weathered hands with character, warm eyes, under old wooden eaves, rain continuing, subtle fabric texture movement, grandfatherly presence, quiet atmosphere, gentle mood, ancient China, historical drama style, wet ground reflecting light, rain streaks visible\",\n\"240\": \"masterpiece, best quality, photorealistic, ancient Chinese art style, Tang Dynasty aesthetic, cinematic lighting, soft cold natural light, rainy night, old wooden eaves, street corner background, medium shot, fixed camera, no effects, a young Chinese girl and an elderly Chinese man standing together under old wooden eaves, quiet moment, gentle rain falling, emotional connection between them, warm within cold rainy scene, peaceful still composition, cinematic framing, rain streaks, tender atmosphere, two figures in silhouette-soft lighting, quiet atmosphere, gentle mood, ancient China, historical drama style, wet ground reflecting light, rain streaks visible\"\n}",
+        "masterpiece, best quality, photorealistic, ancient Chinese art style, Tang Dynasty aesthetic, cinematic lighting, soft cold natural light, rainy night, old wooden eaves, street corner background, ",
+        ", quiet atmosphere, gentle mood, ancient China, historical drama style, wet ground reflecting light, rain streaks visible",
+        300,
+        0,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "type": "AnimateDiffLoaderV3",
+      "pos": [
+        400,
+        300
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "AnimateDiff Loader V3"
+      },
+      "widgets_values": [
+        "mm_sd_v15_v3.ckpt",
+        300,
+        30,
+        16,
+        1,
+        4,
+        0.7
+      ]
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [
+        400,
+        550
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Empty Latent (768x512, 300frames)"
+      },
+      "widgets_values": [
+        768,
+        512,
+        300
+      ]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [
+        750,
+        450
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "KSampler (300 frames)"
+      },
+      "widgets_values": [
+        1234567890,
+        "randomize",
+        20,
+        7.5,
+        "euler_ancestral",
+        "normal",
+        1.0
+      ]
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "pos": [
+        1100,
+        450
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "VAE Decode"
+      }
+    },
+    {
+      "id": 8,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1450,
+        450
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "VHS Video Combine → MP4"
+      },
+      "widgets_values": [
+        30,
+        0,
+        "雨夜檐下_前篇",
+        "video/h264-mp4",
+        "yuv420p",
+        19,
+        true,
+        false,
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      1,
+      1,
+      2,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      3,
+      0,
+      6,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      2,
+      0,
+      6,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      5,
+      0,
+      6,
+      3,
+      "LATENT"
+    ],
+    [
+      8,
+      6,
+      0,
+      7,
+      0,
+      "LATENT"
+    ],
+    [
+      9,
+      1,
+      2,
+      7,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      7,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "雨夜檐下_前篇 — 分镜说明",
+      "bounding": [
+        30,
+        30,
+        1750,
+        350
+      ],
+      "color": "#3a3a5a",
+      "font_size": 24
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}
